@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة توصيات التداول</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="badge">توصية مدروسة</div>
+      <h1>لوحة توصية جاهزة للمتداول</h1>
+      <p>
+        صفحة تجمع الرسم البياني مع تفاصيل الدخول والخروج، الأسباب، والسيناريو
+        البديل لضمان وضوح الخطة قبل التنفيذ.
+      </p>
+      <div class="hero-actions">
+        <label class="label" for="ideaSelect">اختر الأداة</label>
+        <select id="ideaSelect" class="select"></select>
+        <button class="btn primary" id="applyPlan">تنفيذ الخطة</button>
+        <button class="btn ghost" id="reviewRisk">مراجعة المخاطر</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card highlight" id="summary-card">
+        <div class="summary-head">
+          <div>
+            <p class="label">الأداة</p>
+            <h2 id="asset"></h2>
+            <p class="muted" id="timeframe"></p>
+          </div>
+          <div class="tag" id="conviction"></div>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <p class="label">نوع التوصية</p>
+            <p class="value" id="direction"></p>
+          </div>
+          <div class="metric">
+            <p class="label">سعر الدخول</p>
+            <p class="value" id="entry"></p>
+          </div>
+          <div class="metric">
+            <p class="label">وقف الخسارة</p>
+            <p class="value danger" id="stop"></p>
+          </div>
+          <div class="metric">
+            <p class="label">الأهداف</p>
+            <p class="value success" id="targets"></p>
+          </div>
+          <div class="metric">
+            <p class="label">نسبة العائد للمخاطرة</p>
+            <p class="value" id="rr"></p>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">تأكيدات فنية</span>
+          <span class="pill">خطة بديلة جاهزة</span>
+          <span class="pill">سيناريو محتمل</span>
+        </div>
+        <div class="risk-grid">
+          <div>
+            <p class="label">حجم المخاطرة</p>
+            <p class="value" id="risk-size"></p>
+            <p class="muted small" id="risk-note"></p>
+          </div>
+          <div>
+            <p class="label">أهم المستويات</p>
+            <ul class="key-levels" id="key-levels"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="section-head">
+          <div>
+            <p class="label">الرسم البياني</p>
+            <h2>السعر مع السيناريو الأساسي والبديل</h2>
+            <p class="muted">
+              الخط الأزرق يمثل حركة السعر الحالية، الأخضر للسيناريو المحتمل، والأحمر للسيناريو البديل.
+            </p>
+          </div>
+          <div class="legend">
+            <span class="legend-item">
+              <span class="dot base"></span> السعر الحالي
+            </span>
+            <span class="legend-item">
+              <span class="dot main"></span> السيناريو المحتمل
+            </span>
+            <span class="legend-item">
+              <span class="dot alt"></span> السيناريو البديل
+            </span>
+          </div>
+        </div>
+        <canvas id="priceChart" height="120"></canvas>
+      </section>
+
+      <section class="card two-col">
+        <div>
+          <p class="label">الأسباب</p>
+          <h2>لماذا تمت التوصية</h2>
+          <ul class="reasons" id="reasons"></ul>
+        </div>
+        <div>
+          <p class="label">خطة التنفيذ</p>
+          <h2>خطوات سريعة</h2>
+          <ol class="plan">
+            <li>تأكيد السعر بالقرب من منطقة الدخول المحددة.</li>
+            <li>قياس حجم الصفقة وفق إدارة رأس المال.</li>
+            <li>تعيين وقف الخسارة والأهداف قبل الإرسال.</li>
+            <li>مراجعة السيناريو البديل في حال فشل الكسر.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="card two-col">
+        <div class="scenario main" id="main-scenario">
+          <div class="scenario-header">
+            <span class="badge">السيناريو المحتمل</span>
+            <h3 id="main-title"></h3>
+          </div>
+          <p class="muted" id="main-body"></p>
+          <ul class="mini-list" id="main-steps"></ul>
+        </div>
+        <div class="scenario alt" id="alt-scenario">
+          <div class="scenario-header">
+            <span class="badge neutral">السيناريو البديل</span>
+            <h3 id="alt-title"></h3>
+          </div>
+          <p class="muted" id="alt-body"></p>
+          <ul class="mini-list" id="alt-steps"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
